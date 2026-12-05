@@ -3,7 +3,7 @@
 //                  pasar el enlace al grupo y estrenar convocatoria/Modo partido. Solo clubes dados de alta desde el 11-11-2026.
 // (La bienvenida es la invitación que ya sale al dar de alta el club.)
 //   sin_uso     -> si ningún entrenador ha abierto la app en una semana: ofrecer ayuda
-//   quedan7     -> cuando quedan 7 días o menos: lo que lleva hecho + cómo pagar
+//   quedan7     -> cuando quedan 7 días o menos: lo que lleva hecho + cómo pagar (Bizum o transferencia, que conteste al correo)
 //   ultimo_dia  -> el último día: si no paga, no podrá entrar hasta que Sergio marque el pago
 //   invita      -> desde el día 10, si lo están usando: su enlace para invitar a otro míster (10 % para el
 //                  invitado, 20 % para ellos por cada club que pague). Empieza el 16-11-2026.
@@ -40,14 +40,14 @@ function plantilla(tipo, c, d) {
     const precio = d.precio
     return {
       asunto: `Te quedan ${d.quedan} día${d.quedan === 1 ? '' : 's'} de prueba en ${quien}`,
-      texto: `Hola, míster:\n\nTu mes de prueba de ${c.nombre} termina el ${new Date(c.prueba_hasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.\n\n${hecho.length ? `En este mes llevas ${hecho.join(', ')}. ` : ''}Para seguir usándola toda la temporada es un único pago de ${precio.texto} hasta el 30 de junio, sin renovaciones automáticas${precio.nota ? ` (${precio.nota})` : ''}.\n\nPuedes pagar desde la propia app con el botón «Pagar temporada»: ${url}\n\nSi no sigues, la parte pública (inicio, liga y equipo) sigue funcionando y no se borra nada.${firma}`,
+      texto: `Hola, míster:\n\nTu mes de prueba de ${c.nombre} termina el ${new Date(c.prueba_hasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.\n\n${hecho.length ? `En este mes llevas ${hecho.join(', ')}. ` : ''}Para seguir usándola toda la temporada es un único pago de ${precio.texto} hasta el 30 de junio, sin renovaciones automáticas${precio.nota ? ` (${precio.nota})` : ''}.\n\nSe puede pagar por Bizum o por transferencia: respóndeme a este correo diciéndome cuál prefieres y te paso los datos.\n\nSi no sigues, la parte pública (inicio, liga y equipo) sigue funcionando y no se borra nada.${firma}`,
     }
   }
   if (tipo === 'ultimo_dia') {
     const cuando = d.quedan === 0 ? 'hoy' : 'mañana'
     return {
       asunto: `${cuando === 'hoy' ? 'Hoy' : 'Mañana'} termina tu prueba de ${quien}`,
-      texto: `Hola, míster:\n\n${cuando === 'hoy' ? 'Hoy es el último día' : 'Mañana es el último día'} de tu mes de prueba de ${c.nombre}.\n\nSi no se ha pagado la temporada, a partir de entonces no podrás entrar a gestionar el equipo (jugadores, partidos, entrenos, convocatorias…) hasta que confirme tu pago. No se borra nada: en cuanto lo active, lo tienes todo como lo dejaste.\n\nEs un único pago de ${d.precio.texto} hasta el 30 de junio${d.precio.nota ? ` (${d.precio.nota})` : ''}. Lo tienes en la app, botón «Pagar temporada»: ${url}${firma}`,
+      texto: `Hola, míster:\n\n${cuando === 'hoy' ? 'Hoy es el último día' : 'Mañana es el último día'} de tu mes de prueba de ${c.nombre}.\n\nSi no se ha pagado la temporada, a partir de entonces no podrás entrar a gestionar el equipo (jugadores, partidos, entrenos, convocatorias…) hasta que confirme tu pago. No se borra nada: en cuanto lo active, lo tienes todo como lo dejaste.\n\nEs un único pago de ${d.precio.texto} hasta el 30 de junio${d.precio.nota ? ` (${d.precio.nota})` : ''}. Se puede pagar por Bizum o por transferencia: respóndeme a este correo diciéndome cuál prefieres y te paso los datos.\n\nTu app: ${url}${firma}`,
     }
   }
   if (tipo === 'bienvenida') {
