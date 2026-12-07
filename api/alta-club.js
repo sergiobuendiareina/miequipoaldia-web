@@ -73,6 +73,7 @@ module.exports = async (req, res) => {
     const n = (v, x, z) => { const k = parseInt(v, 10); return k >= x && k <= z ? k : null }
     const rg = { parte: n(b.reglas.parte, 10, 60), cambios: n(b.reglas.cambios, 1, 30), ventanas: n(b.reglas.ventanas, 1, 10), convocados: n(b.reglas.convocados, 7, 30) }
     if (rg.ventanas) rg.ventanas_por = b.reglas.ventanas_por === 'parte' ? 'parte' : 'partido'
+    if (Number(b.reglas.jugadores) === 7) rg.jugadores = 7 // fútbol 7
     const limpio = Object.fromEntries(Object.entries(rg).filter(([, v]) => v))
     if (Object.keys(limpio).length) club.reglas = limpio
   }
