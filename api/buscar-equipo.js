@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
   const liga = (c) => ({
     grupo: c.id,
     liga: c.competicion || 'Liga federada',
-    federacion: (c.rfaf_clasificacion_url || '').startsWith('ffcv:') ? 'Valenciana' : 'Andaluza',
+    federacion: (c.rfaf_clasificacion_url || '').startsWith('ffcv:') ? 'Valenciana' : /euskadifutbol/.test(c.rfaf_clasificacion_url || '') ? 'Vasca' : 'Andaluza',
   })
 
   if (req.query.grupo) {
